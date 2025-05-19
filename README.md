@@ -1,73 +1,85 @@
-# Welcome to your Lovable project
 
-## Project info
+# Weather India - Weather Prediction Website
 
-**URL**: https://lovable.dev/projects/3a533a4f-e17f-4d1e-b2e6-84602309a6a2
+A modern weather prediction website for Indian cities that demonstrates how to integrate a React frontend with simulated Python weather predictions.
 
-## How can I edit this code?
+## Features
 
-There are several ways of editing your application.
+- Current weather display for major Indian cities
+- Search functionality for finding any Indian city
+- 5-day weather forecast
+- Responsive design for all devices
+- Weather visualization with appropriate icons
 
-**Use Lovable**
+## How It Works
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/3a533a4f-e17f-4d1e-b2e6-84602309a6a2) and start prompting.
+The application provides a user interface to view weather information for cities across India. It simulates weather prediction through JavaScript, but in a real-world scenario, these predictions would come from Python machine learning models via an API.
 
-Changes made via Lovable will be committed automatically to this repo.
+### Integration with Python (Simulated)
 
-**Use your preferred IDE**
+In a production environment, this frontend would connect to a Python backend that:
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+1. Collects weather data from APIs or databases
+2. Processes the data using libraries like Pandas and NumPy
+3. Runs predictive models built with scikit-learn, TensorFlow, or PyTorch
+4. Sends the predictions to the frontend via REST API endpoints
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+The Python code for such a backend would include:
 
-Follow these steps:
+```python
+# Example Python code for weather prediction
+import pandas as pd
+import numpy as np
+from sklearn.ensemble import RandomForestRegressor
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+# Load historical weather data
+weather_data = pd.read_csv('india_weather_history.csv')
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+# Prepare features and target variables
+X = weather_data[['humidity', 'pressure', 'wind_speed', 'season']]
+y_temp = weather_data['temperature']
+y_rain = weather_data['precipitation']
 
-# Step 3: Install the necessary dependencies.
-npm i
+# Train models
+temp_model = RandomForestRegressor(n_estimators=100)
+rain_model = RandomForestRegressor(n_estimators=100)
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+temp_model.fit(X, y_temp)
+rain_model.fit(X, y_rain)
+
+# Function to predict weather
+def predict_weather(city, features):
+    temp_prediction = temp_model.predict([features])[0]
+    rain_prediction = rain_model.predict([features])[0]
+    
+    return {
+        'city': city,
+        'temperature': temp_prediction,
+        'precipitation': rain_prediction,
+        'forecast_date': datetime.now() + timedelta(days=1)
+    }
 ```
 
-**Edit a file directly in GitHub**
+## Future Enhancements
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+- Actual Python backend integration with ML models
+- Historical weather data analysis
+- Weather alerts for severe conditions
+- Air quality index information
+- User accounts to save favorite locations
 
-**Use GitHub Codespaces**
+## Technologies Used
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+- React with TypeScript
+- Tailwind CSS for styling
+- (Simulated) Python with scikit-learn for weather prediction
 
-## What technologies are used for this project?
+## Installation and Setup
 
-This project is built with:
+1. Clone the repository
+2. Install dependencies: `npm install`
+3. Run the development server: `npm run dev`
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Note
 
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/3a533a4f-e17f-4d1e-b2e6-84602309a6a2) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+This is a demonstration project. The weather data shown is simulated and doesn't represent actual weather predictions.
