@@ -5,6 +5,7 @@ import SearchBar from '../components/SearchBar';
 import WeatherForecast from '../components/WeatherForecast';
 import { fetchWeatherData } from '../utils/weatherApi';
 import { City } from '../types/weather';
+import { toast } from "@/hooks/use-toast";
 
 const Index = () => {
   const [selectedCity, setSelectedCity] = useState<City | null>(null);
@@ -41,6 +42,11 @@ const Index = () => {
 
   const handleCitySelect = (city: City) => {
     setSelectedCity(city);
+    toast({
+      title: "City Updated",
+      description: `Weather information updated for ${city.name}`,
+      duration: 3000,
+    });
   };
 
   return (
